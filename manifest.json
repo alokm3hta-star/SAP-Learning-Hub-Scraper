@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "SAP Learning Scraper",
+  "version": "2.0",
+  "description": "Scrapes SAP Learning courses and SAP Help Portal pages into a single Markdown file.",
+  "permissions": ["activeTab", "scripting", "tabs", "downloads"],
+  "host_permissions": ["https://learning.sap.com/*", "https://help.sap.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SAP Learning Scraper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

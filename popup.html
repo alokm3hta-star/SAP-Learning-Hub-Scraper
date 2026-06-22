@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      width: 320px;
+      padding: 16px;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #0070f3;
+    }
+    #status-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      min-height: 60px;
+    }
+    #status-line {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    #progress-bar-outer {
+      background: #e0e0e0;
+      border-radius: 4px;
+      height: 8px;
+      overflow: hidden;
+    }
+    #progress-bar-inner {
+      height: 8px;
+      background: #0070f3;
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    #lesson-title {
+      font-size: 11px;
+      color: #888;
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 5px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    #btn-start {
+      background: #0070f3;
+      color: #fff;
+    }
+    #btn-start:hover { background: #005ac1; }
+    #btn-start:disabled { background: #aaa; cursor: not-allowed; }
+    #btn-stop {
+      background: #e53e3e;
+      color: #fff;
+      margin-left: 8px;
+      display: none;
+    }
+    #btn-stop:hover { background: #c53030; }
+    #msg {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #333;
+    }
+    #msg.error { color: #e53e3e; }
+    #msg.success { color: #38a169; }
+  </style>
+</head>
+<body>
+  <h2>SAP Learning Scraper</h2>
+  <div id="status-box">
+    <div id="status-line">Ready — navigate to any page on learning.sap.com or help.sap.com first.</div>
+    <div id="progress-bar-outer">
+      <div id="progress-bar-inner"></div>
+    </div>
+    <div id="lesson-title"></div>
+  </div>
+
+  <button class="btn" id="btn-start">Start Scraping</button>
+  <button class="btn" id="btn-stop">Stop</button>
+
+  <div id="msg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
